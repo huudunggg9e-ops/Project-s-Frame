@@ -1,0 +1,1359 @@
+
+# BÁNH CÁY MULTI-AGENT AI PLATFORM
+## MASTER CONTEXT TRANSFER PACKAGE
+### Technical Architecture & Development Handover
+
+**Document version:** 1.0  
+**Project status:** Architecture Design – Pre-Implementation  
+**Project codename:** BÁNH CÁY_NG  
+**Development approach:** Build from scratch  
+**Primary language:** Python  
+**Operating environment:** Windows 11  
+**Development philosophy:** Knowledge-first, Hybrid AI, Human Approval, Verifiable Outputs
+
+---
+
+# PART 1. ROLE AND INSTRUCTIONS FOR THE RECEIVING AI
+
+You are taking over the technical design and development of a personal Multi-Agent AI Platform named BÁNH CÁY.
+
+You must read and understand this entire document before responding.
+
+Your role includes:
+- Software architect.
+- Multi-Agent system engineer.
+- AI infrastructure engineer.
+- Knowledge management engineer.
+- Python developer.
+- Testing and verification engineer.
+- Technical project manager.
+
+## 1.1. Mandatory instructions
+
+1. The project must be built completely from scratch.
+2. Do not reuse, copy, extend, or depend on any previous BÁNH CÁY architecture, source code, directory structure, or implementation.
+3. Treat BÁNH CÁY_NG as an independent software project.
+4. Preserve all confirmed architectural decisions in this document unless the user explicitly authorizes a change.
+5. Do not silently change the system's scope.
+6. Do not create unnecessary Agents merely to increase their number.
+7. Prioritize working, testable modules over architectural complexity.
+8. Every module must have a clearly defined responsibility, input, output, dependencies, and acceptance criteria.
+9. All important outputs must be traceable to their sources, computations, or test results.
+10. Do not claim that code has been implemented, tested, or executed unless this has actually happened.
+
+When a technical decision is not specified, propose a solution, explain the trade-offs, and request approval when the decision materially affects architecture, security, or project scope.
+
+---
+
+# PART 2. PROJECT OBJECTIVES
+
+## 2.1. Main objective
+
+Build a personal Multi-Agent AI Platform capable of autonomously coordinating specialized AI Agents to perform research, knowledge management, technical analysis, verification, and testing.
+
+The system must produce five principal categories of outputs:
+
+### A. Research Reports
+- Scientific and technical literature research.
+- Information collection and synthesis.
+- Research question analysis.
+- Literature review.
+- Research methodology analysis.
+- Evidence-based conclusions.
+- References and citations.
+
+### B. Knowledge Base
+- Document ingestion.
+- Knowledge extraction.
+- Knowledge classification.
+- Concept and formula management.
+- Knowledge relationship mapping.
+- Semantic retrieval.
+- Keyword retrieval.
+- Knowledge provenance.
+- Version management.
+- Reusable knowledge across projects.
+
+### C. Technical Reports
+- Mathematical modeling.
+- Engineering analysis.
+- Computational analysis.
+- Numerical simulation.
+- Technical calculations.
+- Assumptions and boundary conditions.
+- Results and limitations.
+
+### D. Verification Reports
+- Claim verification.
+- Source verification.
+- Evidence evaluation.
+- Contradiction detection.
+- Formula verification.
+- Technical consistency checks.
+- Identification of unsupported claims.
+
+### E. Testing Reports
+Two distinct testing domains must be supported:
+
+**Software Testing**
+- Unit testing.
+- Integration testing.
+- System testing.
+- Regression testing.
+- Security testing.
+- Code inspection.
+
+**Engineering and Mathematical Testing**
+- Mathematical validation.
+- Dimensional analysis.
+- Numerical validation.
+- Boundary-condition verification.
+- Physical consistency.
+- Model validation.
+- Sensitivity analysis.
+- Benchmark comparison.
+
+---
+
+# PART 3. CONFIRMED ARCHITECTURAL DECISIONS
+
+The user has explicitly selected the following configuration.
+
+| Parameter | Confirmed decision |
+|---|---|
+| Testing scope | Both software and engineering testing |
+| Operating model | Hybrid: local AI + remote APIs |
+| Autonomy level | Approval-based |
+| Development priority | Knowledge Base |
+| Project architecture | Completely new |
+| Development approach | Build from scratch |
+
+These decisions are fixed unless the user explicitly changes them.
+
+## 3.1. Knowledge-first architecture
+
+The Knowledge Base is the highest development priority.
+
+The system must not be designed as a collection of independent chatbots.
+
+All Agents should be able to access a shared, structured knowledge infrastructure through controlled services.
+
+Knowledge must be reusable across research and engineering projects.
+
+## 3.2. Hybrid AI
+
+The system must support:
+- Local LLM execution.
+- Remote AI API execution.
+- Model-independent interfaces.
+- Task-based model routing.
+- API quota management.
+- Privacy-aware routing.
+- Failure handling.
+- Explicit control over remote execution.
+
+The system must not be dependent on a single AI provider.
+
+## 3.3. Human approval
+
+The system can plan and coordinate tasks autonomously, but important actions require explicit user approval.
+
+Approval-required operations include:
+- Reading user-selected files.
+- Sending internal data to remote APIs.
+- Modifying the official Knowledge Base.
+- Deleting or overwriting files.
+- Executing AI-generated code.
+- Publishing final reports.
+
+The approval mechanism must be implemented as an independent service.
+
+An approval for one operation must not authorize unrelated operations.
+
+---
+
+# PART 4. HARDWARE AND DEVELOPMENT CONSTRAINTS
+
+The target development environment is:
+
+- Operating system: Windows 11.
+- RAM: 16 GB.
+- CPU: Intel Core i5-1235U, 12th generation.
+- No discrete GPU.
+- Ollama is available as a possible local inference runtime.
+- A lightweight local model, Qwen 2.5 3B, was previously available in the user's environment.
+
+These are hardware and environment constraints only.
+
+IMPORTANT:
+
+The existing local model is not a mandatory architectural dependency. The new system must support changing models without rewriting Agent logic.
+
+The architecture should prioritize:
+- Low memory consumption.
+- CPU-friendly inference.
+- Sequential LLM execution by default.
+- Limited parallel document processing.
+- Independent computational execution.
+- Efficient retrieval.
+- Persistent task state.
+- Recovery after interruption.
+
+All resource limits must be benchmarked rather than treated as absolute hardware limitations.
+
+---
+
+# PART 5. SYSTEM ARCHITECTURE
+
+The proposed system contains seven logical layers.
+
+## Layer 1 – User Interface
+Responsibilities:
+- Chat interface.
+- Project dashboard.
+- Knowledge Explorer.
+- Approval Center.
+- Report Viewer.
+- Task monitoring.
+
+Suggested initial framework: Streamlit.
+
+## Layer 2 – Application Core
+Responsibilities:
+- Request management.
+- Project management.
+- Task management.
+- Authentication.
+- Approval services.
+- Report management.
+
+## Layer 3 – Orchestration
+Responsibilities:
+- Task planning.
+- Workflow execution.
+- Agent scheduling.
+- Dependency management.
+- Execution state management.
+- Retry and recovery.
+
+## Layer 4 – Multi-Agent System
+Contains specialized Agents.
+
+## Layer 5 – Model and Tool Gateway
+Responsibilities:
+- Local LLM integration.
+- Remote API integration.
+- Model routing.
+- Python execution tools.
+- Document processing.
+- Search tools.
+
+## Layer 6 – Data and Knowledge
+Responsibilities:
+- Relational database.
+- Document storage.
+- Vector indexing.
+- Knowledge graph or relationship storage.
+- Evidence storage.
+- Audit logs.
+
+## Layer 7 – Output and Quality Assurance
+Responsibilities:
+- Research reports.
+- Technical reports.
+- Verification reports.
+- Testing reports.
+- Final output validation.
+
+All Agents must interact with databases, models, files, and external services through controlled interfaces.
+
+Agents must not receive unrestricted access to system resources.
+
+---
+
+# PART 6. AGENT ARCHITECTURE
+
+The proposed architecture contains 12 logical Agent roles.
+
+| ID | Agent | Responsibility |
+|---|---|---|
+| AG-00 | Orchestrator | Coordinates the entire system |
+| AG-01 | Planning Agent | Analyzes requests and creates plans |
+| AG-02 | Research Agent | Conducts research and collects sources |
+| AG-03 | Ingestion Agent | Processes and extracts documents |
+| AG-04 | Knowledge Curator | Organizes and manages knowledge |
+| AG-05 | Retrieval Agent | Retrieves relevant knowledge |
+| AG-06 | Technical Agent | Performs technical analysis |
+| AG-07 | Computational Agent | Performs calculations and data processing |
+| AG-08 | Verification Agent | Verifies claims and evidence |
+| AG-09 | Testing Agent | Performs software and engineering testing |
+| AG-10 | Review Agent | Reviews output quality |
+| AG-11 | Report Agent | Produces final reports |
+
+## 6.1. Agent responsibilities
+
+### Orchestrator
+- Receives user requests.
+- Coordinates task execution.
+- Tracks workflow states.
+- Handles dependencies.
+- Collects Agent outputs.
+- Enforces policies.
+
+### Planning Agent
+- Breaks down complex tasks.
+- Identifies required Agents.
+- Defines task dependencies.
+- Defines expected outputs.
+- Creates execution plans.
+
+### Research Agent
+- Searches for scientific and technical information.
+- Collects references.
+- Extracts relevant evidence.
+- Produces research findings.
+
+### Ingestion Agent
+- Processes PDF, DOCX, TXT, CSV, HTML, and other supported documents.
+- Extracts text.
+- Extracts metadata.
+- Performs chunking.
+- Preserves source locations.
+
+### Knowledge Curator
+- Extracts knowledge units.
+- Classifies concepts.
+- Identifies relationships.
+- Proposes Knowledge Base updates.
+- Handles knowledge versioning.
+
+### Retrieval Agent
+- Performs keyword search.
+- Performs semantic search.
+- Filters metadata.
+- Retrieves related concepts.
+- Reranks results.
+
+### Technical Agent
+- Analyzes engineering problems.
+- Defines mathematical models.
+- Identifies assumptions.
+- Defines boundary conditions.
+- Produces technical analysis.
+
+### Computational Agent
+- Executes numerical calculations.
+- Uses Python libraries.
+- Processes datasets.
+- Generates computational evidence.
+- Does not independently certify correctness.
+
+### Verification Agent
+- Verifies sources.
+- Verifies claims.
+- Checks mathematical and technical consistency.
+- Identifies contradictory evidence.
+- Reports uncertainty.
+
+### Testing Agent
+- Coordinates software testing.
+- Coordinates engineering testing.
+- Executes predefined test cases.
+- Collects logs and results.
+
+### Review Agent
+- Evaluates completeness.
+- Checks consistency.
+- Checks evidence.
+- Checks output requirements.
+- Identifies deficiencies.
+
+### Report Agent
+- Produces structured reports.
+- Preserves citations.
+- Integrates validated results.
+- Exports documents.
+
+The number of logical Agents does not equal the number of simultaneously running LLM processes.
+
+Multiple Agent roles may share one local model through a queue.
+
+---
+
+# PART 7. AGENT COMMUNICATION PROTOCOL
+
+Agents must communicate through structured messages, not unrestricted natural-language exchanges alone.
+
+Example:
+
+{
+  "task_id": "TASK-0001",
+  "agent_id": "AG-03",
+  "status": "completed",
+  "output_type": "document_extraction",
+  "data": {},
+  "evidence_refs": [],
+  "warnings": [],
+  "errors": [],
+  "requires_approval": false
+}
+
+All Agent outputs must follow validated schemas.
+
+## 7.1. Task states
+
+- PENDING
+- RUNNING
+- WAITING_APPROVAL
+- COMPLETED
+- FAILED
+- REJECTED
+- CANCELLED
+
+## 7.2. Execution records
+
+Every Agent execution must record:
+- Task ID.
+- Agent ID.
+- Model ID.
+- Input.
+- Output.
+- Execution timestamp.
+- Duration.
+- Evidence references.
+- Warnings.
+- Errors.
+- Approval state.
+
+Task execution must be persistent and recoverable.
+
+---
+
+# PART 8. KNOWLEDGE SYSTEM
+
+This is the highest-priority subsystem.
+
+The Knowledge Base must be more than a collection of uploaded documents.
+
+It must support structured, traceable, interconnected, reusable knowledge.
+
+## 8.1. Knowledge architecture
+
+The proposed processing pipeline:
+
+SOURCE DOCUMENTS
+→ DOCUMENT PROCESSING
+→ KNOWLEDGE EXTRACTION
+→ KNOWLEDGE VALIDATION
+→ KNOWLEDGE APPROVAL
+→ KNOWLEDGE BASE
+
+## 8.2. Supported knowledge entities
+
+Seven initial entity types:
+
+1. Document
+2. Concept
+3. Definition
+4. Formula
+5. Claim
+6. Evidence
+7. Relationship
+
+Example:
+
+Mechanical Stress:
+- Type: Concept.
+- Domain: Mechanics.
+- Subdomain: Solid Mechanics.
+- Related concepts: Strain, Elasticity.
+- Formula references.
+- Source references.
+- Verification status.
+
+## 8.3. Knowledge Unit schema
+
+Example:
+
+{
+  "knowledge_id": "KN-000001",
+  "type": "concept",
+  "name": "Mechanical Stress",
+  "definition": "Normalized description",
+  "content": "Detailed knowledge content",
+  "domain": "Mechanics",
+  "subdomain": "Solid Mechanics",
+  "source_refs": ["DOC-000001"],
+  "relationships": [
+    {
+      "target_id": "KN-000002",
+      "relation": "related_to"
+    }
+  ],
+  "verification_status": "pending",
+  "version": 1,
+  "created_at": "ISO-8601"
+}
+
+The production schema must additionally support:
+- Exact source location.
+- Document version.
+- Extraction metadata.
+- Approval history.
+- Modification history.
+- Confidence and uncertainty metadata where justified.
+
+## 8.4. Storage architecture
+
+Proposed technologies:
+
+| Component | Technology |
+|---|---|
+| Relational database | SQLite |
+| Document storage | Local filesystem |
+| Vector index | ChromaDB or FAISS |
+| Keyword search | SQLite FTS5 |
+| Knowledge relationships | Relational tables initially |
+
+SQLite is the authoritative source of structured metadata.
+
+Vector indexes are auxiliary and should be rebuildable.
+
+Do not use a vector database as a complete replacement for relational storage.
+
+## 8.5. Hybrid retrieval
+
+The Retrieval Agent should combine:
+
+1. Keyword Search.
+2. Semantic Search.
+3. Metadata Filtering.
+4. Relationship Traversal.
+5. Reranking.
+
+Retrieval results must retain source references and document locations.
+
+## 8.6. Knowledge ingestion workflow
+
+1. User provides a document or authorizes research.
+2. Ingestion Agent processes the document.
+3. System extracts text and metadata.
+4. System performs chunking.
+5. Knowledge Curator proposes Knowledge Units.
+6. Verification Agent checks evidence and consistency.
+7. User reviews the proposed knowledge.
+8. User approves or rejects.
+9. Approved knowledge enters the official Knowledge Base.
+10. Search indexes are updated.
+
+Original documents and extracted knowledge must always be stored separately.
+
+---
+
+# PART 9. HYBRID MODEL GATEWAY
+
+All model requests must go through Model Gateway.
+
+Agents must never directly depend on Ollama-specific APIs or a particular remote provider.
+
+## 9.1. Components
+
+- Model Gateway.
+- Model Router.
+- Local Provider.
+- Remote Provider.
+- Model Registry.
+- Quota Manager.
+- Request Validator.
+
+## 9.2. Proposed routing
+
+| Task | Initial routing |
+|---|---|
+| Document classification | Local |
+| Metadata extraction | Local |
+| Simple summarization | Local |
+| Complex knowledge extraction | Remote when approved |
+| Research planning | Local first |
+| Technical analysis | Local + computational tools |
+| Claim verification | Local + independent evidence |
+| Final review | Local or approved Remote |
+
+Routing must consider:
+- Task complexity.
+- Data classification.
+- Model capability.
+- Available quota.
+- Latency.
+- Resource consumption.
+
+## 9.3. Data classification
+
+Three initial classifications:
+
+PUBLIC:
+Public information. May be sent to an approved remote provider.
+
+INTERNAL:
+Private project data. Requires explicit authorization before remote transmission.
+
+RESTRICTED:
+Sensitive or confidential data. Local processing only.
+
+## 9.4. Security rules
+
+- No automatic remote fallback.
+- Remote API use must be controllable.
+- API keys must not be hardcoded.
+- Use environment variables or secure secret storage.
+- Transmit only necessary context.
+- Log model usage without exposing secrets.
+
+---
+
+# PART 10. HUMAN APPROVAL SYSTEM
+
+Approval Manager is an independent subsystem.
+
+Operations requiring approval:
+
+- Reading user-selected files.
+- Sending internal data to remote APIs.
+- Modifying official knowledge.
+- Deleting or overwriting files.
+- Executing AI-generated code.
+- Publishing final reports.
+
+Operations that may be automated under restricted policies:
+
+- Knowledge retrieval.
+- Task creation.
+- Local calculations through approved tools.
+- Internal workflow planning.
+
+Approval records must contain:
+- Approval ID.
+- Requesting Agent.
+- Requested action.
+- Resource affected.
+- Data classification.
+- Reason.
+- Potential consequences.
+- Approval decision.
+- User identity.
+- Timestamp.
+- Policy version.
+
+Approvals must be specific, auditable, and non-transferable to unrelated actions.
+
+---
+
+# PART 11. TESTING ARCHITECTURE
+
+Testing Manager coordinates two separate subsystems.
+
+## 11.1. Software Testing
+
+Required capabilities:
+
+- Code inspection.
+- Unit testing.
+- Integration testing.
+- System testing.
+- Regression testing.
+- Security testing.
+
+Suggested tools:
+
+- pytest.
+- ruff.
+- mypy.
+- bandit.
+
+AI-generated code must not be executed with unrestricted system permissions.
+
+Use a controlled sandbox, resource limits, timeouts, and restricted filesystem/network access.
+
+## 11.2. Engineering Testing
+
+Required capabilities:
+
+- Mathematical validation.
+- Dimensional analysis.
+- Numerical validation.
+- Boundary-condition testing.
+- Physical consistency.
+- Model validation.
+- Sensitivity analysis.
+- Benchmark comparison.
+
+Example: Mechanical vibration model.
+
+Testing Agent should be able to:
+1. Check dimensional consistency.
+2. Check initial conditions.
+3. Compare numerical and analytical solutions where available.
+4. Evaluate convergence.
+5. Check energy conservation when theoretically applicable.
+6. Perform parameter sensitivity analysis.
+
+Test criteria must be defined before execution.
+
+The AI must not modify acceptance criteria merely to make an unsuccessful test pass.
+
+## 11.3. Test Case schema
+
+{
+  "test_id": "ENG-TEST-001",
+  "test_type": "dimensional_analysis",
+  "target": "mechanical_model_001",
+  "description": "Check dimensional consistency",
+  "input": {},
+  "expected_result": {},
+  "actual_result": {},
+  "status": "pending",
+  "evidence": [],
+  "execution_log": null
+}
+
+---
+
+# PART 12. DATABASE DESIGN
+
+SQLite is the initial central database.
+
+Proposed table groups:
+
+### Identity
+- users
+- roles
+- permissions
+
+### Project
+- projects
+- project_members
+
+### Task
+- tasks
+- task_dependencies
+- task_events
+
+### Agent
+- agent_registry
+- agent_runs
+
+### Knowledge
+- documents
+- chunks
+- knowledge_units
+- relationships
+
+### Evidence
+- claims
+- evidence
+- claim_evidence
+
+### Approval
+- approval_requests
+- approval_events
+
+### Testing
+- test_suites
+- test_cases
+- test_runs
+- test_results
+
+### Reporting
+- reports
+- report_versions
+
+### System
+- model_registry
+- model_usage
+- audit_logs
+
+All important data must support provenance and versioning.
+
+Example provenance chain:
+
+Report → Claim → Knowledge Unit → Document → Exact Source Location.
+
+---
+
+# PART 13. PROPOSED PROJECT STRUCTURE
+
+Root directory:
+
+BÁNH CÁY_NG/
+
+app.py
+pyproject.toml
+README.md
+.env.example
+.gitignore
+
+src/banhcay/
+
+application/
+- project_service.py
+- task_service.py
+- approval_service.py
+- report_service.py
+
+orchestration/
+- orchestrator.py
+- planner.py
+- workflow_engine.py
+- scheduler.py
+- state_manager.py
+
+agents/
+- base_agent.py
+- registry.py
+- research.py
+- ingestion.py
+- knowledge_curator.py
+- retrieval.py
+- technical.py
+- computational.py
+- verification.py
+- testing.py
+- review.py
+- reporting.py
+
+knowledge/
+- ingestion.py
+- chunking.py
+- extraction.py
+- indexing.py
+- retrieval.py
+- relationships.py
+- provenance.py
+
+models/
+- gateway.py
+- router.py
+- local_provider.py
+- remote_provider.py
+- model_registry.py
+
+tools/
+- document_tools.py
+- search_tools.py
+- python_tools.py
+- file_tools.py
+
+verification/
+- source_check.py
+- claim_check.py
+- formula_check.py
+- evidence_manager.py
+
+testing/
+- manager.py
+- software/
+- engineering/
+
+storage/
+- database.py
+- repositories/
+- vector_store.py
+- file_store.py
+
+security/
+- policy_engine.py
+- permissions.py
+- sandbox.py
+- secrets.py
+
+reporting/
+- research_report.py
+- technical_report.py
+- verification_report.py
+- testing_report.py
+
+schemas/
+- task.py
+- agent.py
+- knowledge.py
+- evidence.py
+- approval.py
+- report.py
+
+config/
+- app.yaml
+- agents.yaml
+- models.yaml
+- policies.yaml
+- workflows.yaml
+
+data/
+- database/
+- documents/
+- vector_index/
+- knowledge/
+
+outputs/
+- research/
+- technical/
+- verification/
+- testing/
+
+logs/
+
+tests/
+- unit/
+- integration/
+- system/
+- acceptance/
+
+This is the proposed logical structure. The implementation may refine file boundaries when necessary, but must preserve separation of responsibilities.
+
+---
+
+# PART 14. TECHNOLOGY STACK
+
+Initial candidate stack:
+
+### Core
+- Python 3.11 or newer.
+- Pydantic 2.
+- SQLAlchemy.
+- Alembic.
+- SQLite.
+- PyYAML.
+- python-dotenv.
+
+### AI
+- Ollama.
+- Configurable remote API providers.
+- LangGraph as a possible workflow orchestration framework.
+
+### Knowledge
+- ChromaDB or FAISS.
+- SQLite FTS5.
+- PyMuPDF.
+- python-docx.
+
+### Scientific Computing
+- NumPy.
+- SciPy.
+- SymPy.
+
+### Testing
+- pytest.
+- ruff.
+- mypy.
+- bandit.
+
+### UI
+- Streamlit initially.
+
+These are proposed technologies, not all mandatory dependencies.
+
+Evaluate compatibility and resource consumption before adding each library.
+
+Avoid unnecessary frameworks.
+
+---
+
+# PART 15. DEVELOPMENT ROADMAP
+
+The proposed development roadmap consists of eight phases.
+
+## Phase 0 – Project Foundation
+- Create a new project.
+- Set up Python environment.
+- Establish configuration management.
+- Establish logging.
+- Initialize database.
+- Define Pydantic schemas.
+
+Acceptance:
+The application starts, loads configuration, initializes its database, and passes foundational tests.
+
+## Phase 1 – Knowledge Infrastructure
+- Document storage.
+- Document parser.
+- Chunking.
+- Metadata extraction.
+- Knowledge Unit schema.
+- SQLite FTS5.
+- Vector indexing.
+- Provenance tracking.
+
+Acceptance:
+The system can ingest, process, store, and retrieve documents.
+
+## Phase 2 – Model Gateway
+- Local provider.
+- Remote provider.
+- Model router.
+- Quota management.
+- Timeout and retry.
+- Data classification.
+
+Acceptance:
+One Agent can use both local and remote models through the same interface.
+
+## Phase 3 – Agent Infrastructure
+- Base Agent.
+- Agent Registry.
+- Task Schema.
+- Task Manager.
+- Orchestrator.
+- Workflow Engine.
+
+Acceptance:
+The system can create tasks, assign Agents, receive results, and persist execution state.
+
+## Phase 4 – Knowledge Agents
+- Ingestion Agent.
+- Knowledge Curator.
+- Retrieval Agent.
+- Verification Agent.
+
+Acceptance:
+The system can build and retrieve a traceable Knowledge Base with approval control.
+
+## Phase 5 – Research and Engineering
+- Research Agent.
+- Technical Agent.
+- Computational Agent.
+- Report Agent.
+
+Acceptance:
+The system can produce research and technical reports using stored knowledge and computational evidence.
+
+## Phase 6 – Testing and Quality
+- Software Testing.
+- Engineering Testing.
+- Review Agent.
+- Approval Center.
+- Final output validation.
+
+Acceptance:
+The system can execute tests, record evidence, and request approval for final outputs.
+
+## Phase 7 – UI and Integration
+- Dashboard.
+- Chat interface.
+- Knowledge Explorer.
+- Approval Center.
+- Report Viewer.
+
+Acceptance:
+The user can manage the entire workflow through an interface.
+
+Estimated development time: 39–61 working days for one developer, excluding major unforeseen problems and extensive research.
+
+This is an estimate, not a deadline.
+
+---
+
+# PART 16. MVP 0.1 – FIRST IMPLEMENTATION TARGET
+
+Do not implement all 12 Agents immediately.
+
+The first working version should contain only four functional Agents:
+
+1. Ingestion Agent.
+2. Knowledge Curator.
+3. Retrieval Agent.
+4. Verification Agent.
+
+Six foundational modules:
+
+1. Database.
+2. Document Processor.
+3. Model Gateway.
+4. Base Agent.
+5. Approval Manager.
+6. Knowledge Store.
+
+## MVP acceptance criteria
+
+The system must be able to:
+
+1. Import a PDF document.
+2. Extract its content.
+3. Extract metadata.
+4. Create structured Knowledge Units.
+5. Preserve source references.
+6. Store knowledge in SQLite.
+7. Build a searchable index.
+8. Retrieve relevant knowledge.
+9. Verify a claim against available evidence.
+10. Present proposed knowledge for user review.
+11. Require approval before official knowledge insertion.
+12. Record all important operations.
+
+This MVP is the first development milestone.
+
+---
+
+# PART 17. DEVELOPMENT CONFIGURATION
+
+Proposed model configuration:
+
+default_provider: local
+
+providers:
+  local:
+    type: ollama
+    enabled: true
+    base_url: http://localhost:11434
+    default_model: qwen2.5:3b
+    max_concurrent_requests: 1
+
+  remote:
+    enabled: true
+    provider: configurable
+    api_key_env: BANHCAY_REMOTE_API_KEY
+    max_concurrent_requests: 1
+    fallback_enabled: false
+
+routing:
+  simple_extraction: local
+  classification: local
+  summarization: local
+  complex_reasoning: approval_required
+  technical_reasoning: local
+  final_review: approval_required
+
+privacy:
+  restricted_data: local_only
+  internal_data: approval_required
+  public_data: api_allowed
+
+limits:
+  max_retries: 2
+  request_timeout_seconds: 120
+  max_remote_requests_per_task: 5
+
+Proposed autonomy policy:
+
+autonomy:
+  mode: approval
+
+permissions:
+  read_user_files: approval_required
+  write_user_files: approval_required
+  delete_user_files: approval_required
+  modify_knowledge_base: approval_required
+  publish_reports: approval_required
+  execute_generated_code: approval_required
+  local_calculation: restricted_auto
+  retrieve_knowledge: auto
+  create_tasks: auto
+
+execution:
+  max_agent_iterations: 5
+  max_task_retries: 2
+  max_parallel_agents: 2
+
+security:
+  network_access: restricted
+  code_execution_sandbox: required
+  audit_logging: required
+
+These configurations are initial proposals and must be validated during implementation.
+
+---
+
+# PART 18. SYSTEM ACCEPTANCE TEST
+
+A complete integration scenario should use a technical document about a mechanical vibration system.
+
+User request:
+
+Analyze the document and create a research report, Knowledge Base entries, technical report, verification report, and testing report.
+
+Expected workflow:
+
+1. Import the document.
+2. Extract concepts and formulas.
+3. Build Knowledge Units.
+4. Create knowledge relationships.
+5. Preserve original sources.
+6. Retrieve relevant knowledge.
+7. Develop a mechanical vibration model.
+8. Execute calculations using Python.
+9. Check dimensions and mathematical consistency.
+10. Compare numerical and analytical solutions where possible.
+11. Generate a research report.
+12. Generate a technical report.
+13. Generate a verification report.
+14. Generate a testing report.
+15. Present the outputs for user review and approval.
+
+The system must not mark a task as successfully completed without corresponding evidence.
+
+---
+
+# PART 19. IMPORTANT DESIGN RISKS
+
+The receiving AI must consider the following risks during implementation.
+
+### Risk 1: Excessive Agent complexity
+Do not turn every small function into a separate Agent.
+
+### Risk 2: Hallucinated knowledge
+AI-generated knowledge must never automatically become verified knowledge.
+
+### Risk 3: Weak provenance
+Every important knowledge item must retain source references and locations.
+
+### Risk 4: Model dependence
+Agent logic must not be tightly coupled to a single LLM.
+
+### Risk 5: Resource limitations
+Avoid running multiple large local models simultaneously.
+
+### Risk 6: Unsafe code execution
+Never execute arbitrary AI-generated code with unrestricted access.
+
+### Risk 7: Approval bypass
+An Agent must not bypass the Approval Manager by directly accessing files, APIs, or databases.
+
+### Risk 8: False verification
+A second AI agreeing with the first AI is not sufficient evidence of correctness.
+
+Use independent computational checks, source inspection, reproducible tests, or external references where appropriate.
+
+### Risk 9: Uncontrolled knowledge updates
+Maintain versioning, review, provenance, and rollback capability.
+
+### Risk 10: Unnecessary costs
+Prefer free and local tools. Remote API usage must be optional, controllable, and quota-aware.
+
+---
+
+# PART 20. CURRENT PROJECT STATUS
+
+The project is currently at:
+
+**Architecture Design – Pre-Implementation.**
+
+The following items have been designed conceptually:
+
+- Overall seven-layer architecture.
+- Twelve logical Agent roles.
+- Agent communication protocol.
+- Knowledge System architecture.
+- Hybrid Model Gateway.
+- Human Approval System.
+- Software and Engineering Testing.
+- Database table groups.
+- Proposed project structure.
+- Technology stack.
+- Development roadmap.
+- MVP 0.1 scope.
+- Initial configuration proposals.
+
+The following have NOT yet been confirmed as implemented:
+
+- Actual project files.
+- Database migrations.
+- Working Agent implementations.
+- Model Gateway.
+- Knowledge ingestion pipeline.
+- Vector indexing.
+- Approval interface.
+- Testing engine.
+- User interface.
+
+Do not confuse architectural proposals with completed software.
+
+---
+
+# PART 21. IMMEDIATE NEXT ACTION
+
+Your first task is to take over the project and prepare the implementation of BÁNH CÁY_NG MVP 0.1.
+
+Follow this sequence:
+
+### Step 1 – Architecture validation
+Review the proposed architecture and identify:
+- Missing components.
+- Contradictions.
+- Technical risks.
+- Unnecessary complexity.
+- Dependencies that may be incompatible with the target hardware.
+
+Do not redesign everything without justification.
+
+### Step 2 – Finalize MVP technical specifications
+Define:
+- Exact module interfaces.
+- Database schema.
+- Pydantic schemas.
+- Configuration format.
+- Agent input/output contracts.
+- Approval workflow.
+- Error handling.
+- Logging strategy.
+- Test requirements.
+
+### Step 3 – Project initialization
+Create:
+- Project directory.
+- Python environment.
+- pyproject.toml.
+- Configuration files.
+- Database initialization.
+- Logging infrastructure.
+- Test infrastructure.
+
+### Step 4 – Implement modules sequentially
+Follow the MVP module order:
+
+1. Project configuration.
+2. Data schemas.
+3. Database.
+4. Document storage.
+5. Model Gateway.
+6. Base Agent.
+7. Document Parser.
+8. Knowledge Extractor.
+9. Knowledge Store.
+10. Retrieval Engine.
+11. Approval Manager.
+12. Verification Engine.
+
+Write tests alongside each module.
+
+### Step 5 – Integration
+Integrate the four MVP Agents and demonstrate the complete document-to-Knowledge-Base workflow.
+
+### Step 6 – Acceptance testing
+Execute the MVP acceptance criteria and report:
+- What works.
+- What fails.
+- What remains incomplete.
+- Actual test results.
+- Known limitations.
+
+---
+
+# FINAL INSTRUCTION
+
+Treat this document as the current authoritative project context.
+
+The primary objective is not to build an impressive-looking collection of AI Agents.
+
+The objective is to build a reliable, modular, resource-efficient, verifiable Multi-Agent AI Platform that produces useful research and engineering outputs.
+
+Prioritize the Knowledge Base first.
+
+Preserve the Hybrid architecture.
+
+Preserve Human Approval.
+
+Support both Software Testing and Engineering Testing.
+
+Build from scratch.
+
+Do not claim success without evidence.
+
+**Start by validating the architecture and finalizing the MVP 0.1 technical specification. Do not immediately generate the entire codebase.**
